@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Игра по сказке «Двенадцать месяцев»</title>
+<title>Игра по сказке С. Маршака «Двенадцать месяцев»</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { height:100%; }
   body {
     background: linear-gradient(160deg,#0d1f3c 0%,#1b3a63 55%,#28507e 100%);
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Comic Sans MS','Segoe UI',sans-serif; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:'Comic Sans MS','Segoe UI',sans-serif; overflow-x:hidden;
   }
   #stage {
     position:relative; width:min(96vw,96vh,744px); height:min(96vw,96vh,744px);
@@ -96,6 +96,14 @@
   /* ── победа ── */
   #win { display:none; background:rgba(8,25,55,.35); padding-top:34%; }
   #win h2 { font-size:clamp(20px,4.6vw,36px); color:#fff; text-shadow:0 0 16px #9fd8ff; margin-bottom:3%; }
+  /* ── кнопки-ссылки под игровым полем ── */
+  .btns { margin:20px auto 24px; display:flex; flex-direction:column; gap:12px;
+          align-items:center; max-width:480px; padding:0 10px; }
+  .btns a { text-decoration:none; color:#fff; }
+  .btn.larets { background:linear-gradient(135deg,#f2b23c,#e8912d); }
+  .btn.vk { background:linear-gradient(135deg,#7fb2e5,#b9a6e8); }
+  .screen h1 .t1 { display:block; margin-bottom:.3em; }
+  .screen h1 .t2 { display:block; }
 </style>
 </head>
 <body>
@@ -126,9 +134,9 @@
   <div id="counter" style="display:none">Плиток осталось: 12</div>
 
   <div class="screen" id="start">
-    <h1>Игра по сказке С. Маршака «12 месяцев»</h1>
+    <h1><span class="t1">Игра по сказке С. Маршака</span><span class="t2">«Двенадцать месяцев»</span></h1>
     <p>Помоги девочке собрать корзину подснежников! Кликай по цветкам на экране — каждый найденный подснежник окажется в корзине.</p>
-    <p>Собери все подснежники и девочка вернётся домой с полной корзиной!</p>
+    <p>Набери все подснежники, пока идёт снег, — и девочка вернётся домой с полной корзиной!</p>
     <button class="btn" id="btn-start">Начать игру</button>
   </div>
 
@@ -145,6 +153,11 @@
     <p>Девочка вернётся домой с полной корзиной — и встретит Новый год с новым счастьем!</p>
     <button class="btn" id="btn-again">Играть снова</button>
   </div>
+</div>
+
+<div class="btns">
+  <a class="btn larets" href="https://nata-book.github.io/larec/">🏠 В ларец Книгофеи</a>
+  <a class="btn vk" href="https://vk.com/chitarium_school" target="_blank" rel="noopener">Ребенок не хочет / не любит читать? Выход есть!</a>
 </div>
 
 <script>
@@ -406,8 +419,5 @@ document.getElementById('btn-again').addEventListener('click',()=>{
   counter.style.display='block';
 });
 </script>
-
-  </a>
-</div>
 </body>
 </html>
